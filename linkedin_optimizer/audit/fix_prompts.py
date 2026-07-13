@@ -1,8 +1,14 @@
 from __future__ import annotations
 
 from ..models import Profile, Target
-from .content import ABOUT_EXAMPLE, BULLET_EXAMPLE, BULLET_FORMAT, MAX_BULLETS_PER_EXPERIENCE
-from .headline import HEADLINE_EXAMPLE, suggest_headline
+from ..tracks import get_track
+from .content import (
+    MAX_BULLETS_PER_EXPERIENCE,
+    about_example,
+    bullet_example,
+    bullet_format,
+)
+from .headline import headline_example, suggest_headline
 from .rules import Finding
 
 LINKEDIN_WHERE: dict[str, str] = {
@@ -54,6 +60,8 @@ def _profile_excerpt(profile: Profile, area: str) -> str:
 
 
 def build_fix_prompt(finding: Finding, profile: Profile, target: Target) -> str:
+    track = get_track(target.track)
+    hl = track["headline"]
     where = LINKEDIN_WHERE.get(finding.area, "LinkedIn → seção correspondente do perfil.")
     excerpt = _profile_excerpt(profile, finding.area)
     headline_hint = suggest_headline(target)
@@ -62,25 +70,25 @@ def build_fix_prompt(finding: Finding, profile: Profile, target: Target) -> str:
     if finding.area == "headline":
         extra_rules = f"""
 FORMATO OBRIGATÓRIO DA HEADLINE
-Posição | Áreas de trabalho mais fortes | Tecnologias (separadas com ·)
-Exemplo: {HEADLINE_EXAMPLE}
+Posição | {hl['block2_label']} | {hl['block3_label']} (separadas com ·)
+Exemplo: {headline_example(target.track)}
 Sugestão para este perfil: {headline_hint}
 """
     elif finding.area == "about":
         extra_rules = f"""
-MODELO DE ABOUT (narrativa com escala, empresas, domínios, stack no final)
-{ABOUT_EXAMPLE[:600]}…
+MODELO DE ABOUT ({track['about_guide']})
+{about_example(target.track)[:600]}…
 """
     elif finding.area == "experience":
         extra_rules = f"""
 FORMATO DE CADA BULLET (~3 linhas, máx {MAX_BULLETS_PER_EXPERIENCE} por experiência)
-{BULLET_FORMAT}
-Exemplo: {BULLET_EXAMPLE}
+{bullet_format(target.track)}
+Exemplo: {bullet_example(target.track)}
 """
     elif finding.area == "language" and target.market == "gringa":
         extra_rules = "\nPara mercado Gringa: adicione **English** em Languages e escreva headline/about/experiências em inglês.\n"
 
-    return f"""Você é um especialista em otimização de perfil LinkedIn para desenvolvedores.
+    return f"""Você é um especialista em otimização de perfil LinkedIn para {track['persona']}.
 
 Quero corrigir UM ponto específico do meu perfil. Me entregue o texto pronto para colar no LinkedIn.
 
@@ -102,7 +110,7 @@ Quero corrigir UM ponto específico do meu perfil. Me entregue o texto pronto pa
 ## Sua tarefa
 1. Explique em 1 frase o que mudar e por quê (para recrutadores do cargo-alvo).
 2. Entregue o texto final pronto para colar — sem inventar experiências ou métricas que não aparecem acima.
-3. Se faltar dado, use [ADICIONAR MÉTRICA] ou [ADICIONAR TECH] em vez de inventar.
+3. Se faltar dado, use [ADICIONAR MÉTRICA] ou [ADICIONAR CONTEXTO] em vez de inventar.
 4. Use o idioma do mercado-alvo ({target.language or "en"}).
 
 ## Formato da resposta
@@ -117,8 +125,9 @@ def build_ssi_fix_prompt(
     profile: Profile,
     target: Target,
 ) -> str:
+    track = get_track(target.track)
     tips = "\n".join(f"- {t}" for t in pillar.get("tips", [])[:5])
-    return f"""Você é um coach de LinkedIn para desenvolvedores que querem mais inbound de recrutadores.
+    return f"""Você é um coach de LinkedIn para {track['coach_persona']}.
 
 Quero melhorar meu **Social Selling Index (SSI)** em um pilar específico.
 
@@ -140,10 +149,10 @@ Crie um **plano de 7 dias** com ações concretas e executáveis para subir este
 Inclua:
 1. 3 ações para fazer hoje (com exemplos de buscas, posts ou mensagens)
 2. Rotina semanal mínima (tempo em minutos/dia)
-3. 2 templates prontos (mensagem de conexão OU comentário em post OU ideia de post técnico)
+3. 2 templates prontos (mensagem de conexão OU comentário em post OU ideia de post)
 4. Como medir se está funcionando
 
-Foque em devs buscando vagas em mercado **{target.market}**.
+Foque em {track['persona']} buscando vagas em mercado **{target.market}**.
 Não invente experiências do meu currículo.
 """
 

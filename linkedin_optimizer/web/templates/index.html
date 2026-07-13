@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevProfile — LinkedIn para devs</title>
+  <title>LinkedIn Profile Optimizer</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <div class="container">
     <header class="hero">
-      <div class="badge">Para desenvolvedores</div>
+      <div class="badge" id="hero-badge">{{ current.badge }}</div>
       <h1>Receba mais contatos no LinkedIn</h1>
-      <p>Audite seu perfil em minutos: envie o PDF do LinkedIn + scores do SSI e descubra o que está impedindo recrutadores de te chamarem.</p>
+      <p id="hero-sub">{{ current.hero_sub }}</p>
     </header>
 
     <div class="steps">
       <div class="step"><strong>1. Exporte o PDF</strong><span>Perfil → Mais → Salvar em PDF</span></div>
       <div class="step"><strong>2. Abra o SSI</strong><span><a href="{{ ssi_url }}" target="_blank" rel="noopener">linkedin.com/sales/ssi</a></span></div>
-      <div class="step"><strong>3. Diagnóstico</strong><span>Score + plano de ação para devs</span></div>
+      <div class="step"><strong>3. Diagnóstico</strong><span>Score + plano de ação sob medida</span></div>
     </div>
 
     {% if error %}
@@ -27,28 +27,39 @@
     <form action="/audit" method="post" enctype="multipart/form-data">
 
       <div class="card">
-        <h2><span class="num">1</span> Cargo que você quer atrair</h2>
+        <h2><span class="num">1</span> Sua carreira</h2>
+        <p class="help">Escolha a trilha — os cargos, exemplos e dicas se adaptam a ela.</p>
+        <div class="track-tabs" id="track-tabs">
+          {% for k in track_order %}
+          <label class="track-tab {% if k == current_track %}active{% endif %}">
+            <input type="radio" name="track" value="{{ k }}" {% if k == current_track %}checked{% endif %}>
+            <span>{{ tracks[k].label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span> Cargo que você quer atrair</h2>
         <div class="grid-2">
           <div>
-            <label for="role_key">Stack / área</label>
+            <label for="role_key">Cargo / área</label>
             <select name="role_key" id="role_key">
-              {% for key, preset in roles.items() %}
-              <option value="{{ key }}">{{ preset.label }}</option>
+              {% for rk, rv in current.roles.items() %}
+              <option value="{{ rk }}" {% if rk == current.default_role %}selected{% endif %}>{{ rv.label }}</option>
               {% endfor %}
             </select>
           </div>
           <div>
             <label for="custom_role">Cargo customizado (opcional)</label>
-            <input type="text" name="custom_role" id="custom_role" placeholder="ex: Senior Platform Engineer">
+            <input type="text" name="custom_role" id="custom_role" placeholder="ex: Senior Product Manager">
           </div>
           <div>
             <label for="seniority">Senioridade</label>
             <select name="seniority" id="seniority">
-              <option value="junior">Junior</option>
-              <option value="mid">Mid-level</option>
-              <option value="senior" selected>Senior</option>
-              <option value="staff">Staff / Principal</option>
-              <option value="lead">Tech Lead</option>
+              {% for sk, sl in current.seniority_options %}
+              <option value="{{ sk }}" {% if sk == 'senior' %}selected{% endif %}>{{ sl }}</option>
+              {% endfor %}
             </select>
           </div>
           <div>
@@ -67,10 +78,11 @@
             </select>
           </div>
         </div>
+        <p class="help"><strong>3º bloco da headline:</strong> <span id="block3-hint">{{ current.headline.block3_hint }}</span></p>
       </div>
 
       <div class="card">
-        <h2><span class="num">2</span> PDF do seu perfil LinkedIn</h2>
+        <h2><span class="num">3</span> PDF do seu perfil LinkedIn</h2>
         <div class="dropzone" id="pdf-zone">
           <input type="file" name="profile_pdf" accept=".pdf,application/pdf" required id="profile_pdf">
           <div class="icon">📄</div>
@@ -81,7 +93,7 @@
       </div>
 
       <div class="card">
-        <h2><span class="num">3</span> Scores do SSI (Social Selling Index)</h2>
+        <h2><span class="num">4</span> Scores do SSI (Social Selling Index)</h2>
         <p class="help">
           Abra <a href="{{ ssi_url }}" target="_blank" rel="noopener">linkedin.com/sales/ssi</a>
           e digite os 4 scores que aparecem em <strong>Four components of your score</strong>
@@ -115,11 +127,44 @@
     </form>
 
     <footer>
-      Sem scraping · seus dados não são salvos permanentemente · feito para devs que querem mais inbound
+      Sem scraping · seus dados não são salvos permanentemente · devs, product & business managers
     </footer>
   </div>
 
   <script>
+    const TRACKS_DATA = {{ tracks_js | tojson }};
+
+    function fillSelect(select, options, preferred) {
+      select.innerHTML = '';
+      let selected = null;
+      for (const [value, label] of options) {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = label;
+        if (value === preferred) { opt.selected = true; selected = value; }
+        select.appendChild(opt);
+      }
+      if (!selected && select.options.length) select.options[0].selected = true;
+    }
+
+    function applyTrack(trackKey) {
+      const data = TRACKS_DATA[trackKey];
+      if (!data) return;
+      fillSelect(document.getElementById('role_key'), data.roles, data.default_role);
+      fillSelect(document.getElementById('seniority'), data.seniority, 'senior');
+      document.getElementById('hero-badge').textContent = data.badge;
+      document.getElementById('hero-sub').textContent = data.hero_sub;
+      document.getElementById('block3-hint').textContent = data.block3_hint;
+      document.querySelectorAll('.track-tab').forEach(tab => {
+        const input = tab.querySelector('input');
+        tab.classList.toggle('active', input.value === trackKey);
+      });
+    }
+
+    document.querySelectorAll('input[name="track"]').forEach(radio => {
+      radio.addEventListener('change', e => applyTrack(e.target.value));
+    });
+
     function bindDropzone(zoneId, inputId, nameId) {
       const zone = document.getElementById(zoneId);
       const input = document.getElementById(inputId);

@@ -1,10 +1,22 @@
-# DevProfile
+# LinkedIn Profile Optimizer
 
-**LinkedIn audit para desenvolvedores** — receba mais contatos de recrutadores.
+**LinkedIn audit para desenvolvedores, product managers e business managers** — receba mais contatos de recrutadores.
 
-Envie o PDF do seu perfil + scores do [SSI](https://www.linkedin.com/sales/ssi) e receba um diagnóstico de posicionamento com plano de ação e prompt pronto para reescrever headline, About e experiências.
+Envie o PDF do seu perfil + scores do [SSI](https://www.linkedin.com/sales/ssi) e receba um diagnóstico de posicionamento com plano de ação e prompt pronto para reescrever headline, About e experiências — **com cargos, exemplos e dicas de SSI sob medida para a sua carreira**.
 
 Sem scraping. Sem risco de ban. Seus dados não ficam salvos permanentemente.
+
+## Trilhas de carreira
+
+Escolha a trilha e todo o diagnóstico se adapta a ela — cargos, palavras-chave, fórmula da headline, exemplos de About/experiências e dicas de SSI:
+
+| Trilha | 3º bloco da headline | Exemplos de cargo |
+|--------|----------------------|-------------------|
+| **Dev / Engenharia** | Tecnologias (`GCP · Airflow · BigQuery`) | Backend, Frontend, Data, DevOps, Mobile, Staff |
+| **Product Manager** | Competências & Ferramentas (`Discovery · A/B Testing · SQL`) | PM, Growth PM, B2B/SaaS PM, Data PM, AI/ML PM, Group PM, APM |
+| **Business Manager** | Alavancas & Ferramentas (`Forecasting · Negociação · Salesforce`) | Business Manager, Comercial, Operações, BizDev, Estratégia/BizOps, Growth, General Manager |
+
+A headline segue sempre o mesmo padrão de 3 blocos — `Posição | Áreas fortes | 3º bloco (com ·)` — só o conteúdo do 3º bloco muda por carreira.
 
 ## Instalação
 
@@ -32,11 +44,12 @@ Abra **http://127.0.0.1:8000**
 
 ### Fluxo na página
 
-1. **Escolha o cargo-alvo** — Backend, Data Engineer, DevOps, etc.
-2. **Mercado** — Brasil ou Gringa
-3. **Upload do PDF** — LinkedIn → Perfil → Mais → *Salvar em PDF*
-4. **SSI** — abra [linkedin.com/sales/ssi](https://www.linkedin.com/sales/ssi) e digite os 4 scores com decimais (ex: 17.42, 10.01, 11, 15.6)
-5. **Analisar** → score, pilares fracos, correções críticas, **prompt por erro** + relatório + prompt LLM completo
+1. **Escolha a trilha** — Dev, Product Manager ou Business Manager
+2. **Escolha o cargo-alvo** — a lista se adapta à trilha (Data Engineer, Growth PM, Gerente Comercial, etc.)
+3. **Mercado** — Brasil ou Gringa
+4. **Upload do PDF** — LinkedIn → Perfil → Mais → *Salvar em PDF*
+5. **SSI** — abra [linkedin.com/sales/ssi](https://www.linkedin.com/sales/ssi) e digite os 4 scores com decimais (ex: 17.42, 10.01, 11, 15.6)
+6. **Analisar** → score, pilares fracos, correções críticas, **prompt por erro** + relatório + prompt LLM completo
 
 ## CLI (alternativa)
 
@@ -48,19 +61,20 @@ python -m linkedin_optimizer ingest --pdf perfil.pdf --out profile.yaml
 python -m linkedin_optimizer audit --profile profile.yaml --out report.md --prompt llm_prompt.md
 ```
 
-## O que é analisado (foco dev)
+## O que é analisado
 
-| Área | Para devs |
-|------|-----------|
-| Headline | `Posição \| Áreas fortes \| Tecnologias` — ex: `Senior Data Engineer \| Data Platform, CDP & Reliability \| GCP · Airflow · BigQuery · Spark` |
-| Idioma | Gringa → exige perfil em inglês |
-| About | provas técnicas, métricas, CTA para recrutadores |
-| Experiências | bullets quantificados, verbos de ação, alinhamento com cargo |
-| Skills | PDF exporta só top 3 — não auditar quantidade; fixe as mais relevantes no LinkedIn |
-| Experiências | máx 5 bullets · ~3 linhas · ação + métrica + tech + impacto |
-| About | narrativa com escala, empresas, domínios e stack no final |
-| Idioma | Gringa → English em Languages + perfil em inglês |
-| SSI | qual pilar está travando inbound (brand, network, engage, relationships) |
+As regras são as mesmas; o vocabulário e os exemplos mudam por trilha.
+
+| Área | O que a auditoria checa |
+|------|-------------------------|
+| Headline | padrão `Posição \| Áreas fortes \| 3º bloco (com ·)`; palavras-chave do cargo; sem buzzwords |
+| Idioma | Gringa → exige perfil em inglês (English em Languages) |
+| About | narrativa com escala, empresas, domínios e provas; métricas concretas; ~1000–2000 chars |
+| Experiências | máx 5 bullets · ~3 linhas · ação + métrica + contexto/ferramenta + impacto |
+| Skills | PDF exporta só top 3 — fixe as mais relevantes no LinkedIn |
+| SSI | qual pilar está travando inbound (brand, network, engage, relationships), com dicas por carreira |
+
+O **3º bloco da headline** é o que mais muda: `Tecnologias` (dev), `Competências & Ferramentas` (product), `Alavancas & Ferramentas` (business).
 
 ## Escala SSI (total 0–100)
 
@@ -75,16 +89,31 @@ python -m linkedin_optimizer audit --profile profile.yaml --out report.md --prom
 ```
 linkedin-profile-optimizer/
 ├── linkedin_optimizer/
-│   ├── web/           # interface DevProfile
+│   ├── web/             # interface web (seletor de trilha + upload)
 │   │   ├── app.py
 │   │   ├── templates/
 │   │   └── static/
-│   ├── dev_presets.py # cargos de dev + keywords
+│   ├── tracks.py        # registry das trilhas + trilha dev
+│   ├── track_content.py # conteúdo vetado de product & business
+│   ├── dev_presets.py   # cargos de dev + keywords
 │   ├── service.py
 │   ├── ingest/
-│   ├── audit/
+│   ├── audit/           # regras track-aware (headline, about, exp, ssi, prompts)
 │   └── report/
-└── templates/profile.example.yaml
+├── templates/
+│   ├── profile.example.yaml
+│   ├── profile.product-example.yaml
+│   └── profile.business-example.yaml
+└── tests/               # pytest (python -m pytest)
+```
+
+Para adicionar uma trilha nova ou ajustar cargos/keywords/dicas, edite `tracks.py` / `track_content.py`.
+
+## Testes
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
 ```
 
 ## Privacidade
@@ -96,3 +125,4 @@ PDFs são processados e apagados após o parse.
 - Parse de PDF é best-effort — layouts do LinkedIn variam.
 - Scores do SSI são digitados manualmente (copie do LinkedIn).
 - Reescrita criativa (headlines, About) via prompt LLM, não por regras.
+- Métricas nos exemplos são ilustrativas — troque pelos seus números reais antes de publicar.

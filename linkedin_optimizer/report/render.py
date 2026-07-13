@@ -1,10 +1,16 @@
 from __future__ import annotations
 
-from ..audit.content import ABOUT_EXAMPLE, BULLET_EXAMPLE, BULLET_FORMAT, MAX_BULLETS_PER_EXPERIENCE
-from ..audit.headline import HEADLINE_EXAMPLE, HEADLINE_FORMAT, suggest_headline
+from ..audit.content import (
+    MAX_BULLETS_PER_EXPERIENCE,
+    about_example,
+    bullet_example,
+    bullet_format,
+)
+from ..audit.headline import headline_example, headline_format, suggest_headline
 from ..audit.rules import Finding
 from ..audit.ssi import interpret_ssi
 from ..models import Profile
+from ..tracks import get_track
 
 SEVERITY_ICON = {"critical": "[CRÍTICO]", "warning": "[ALERTA]", "info": "[INFO]", "ok": "[OK]"}
 SEVERITY_ORDER = {"critical": 0, "warning": 1, "info": 2, "ok": 3}
@@ -36,7 +42,7 @@ def render_report(profile: Profile, findings: list[Finding]) -> str:
     lines.append(f"**Score de posicionamento (heurístico):** {score}/100")
     lines.append("")
 
-    ssi = interpret_ssi(profile.ssi)
+    ssi = interpret_ssi(profile.ssi, t.track)
     lines.append("## SSI")
     if ssi["total"] is None:
         lines.append("SSI não informado. Acesse https://www.linkedin.com/sales/ssi e preencha os 4 pilares.")
@@ -97,6 +103,8 @@ def render_report(profile: Profile, findings: list[Finding]) -> str:
 
 def render_llm_prompt(profile: Profile, findings: list[Finding]) -> str:
     t = profile.target
+    track = get_track(t.track)
+    hl = track["headline"]
     diag = "\n".join(
         f"- [{f.severity}] {f.area}: {f.message}" for f in findings if f.severity != "ok"
     )
@@ -111,13 +119,14 @@ def render_llm_prompt(profile: Profile, findings: list[Finding]) -> str:
                 out.append(f"- {b}")
         return "\n".join(out) if out else "(sem experiências)"
 
-    headline_example = suggest_headline(profile.target)
+    suggested = suggest_headline(profile.target)
 
-    return f"""You are a LinkedIn positioning strategist, recruiter, personal branding expert, and career copywriter.
+    return f"""You are a LinkedIn positioning strategist, recruiter, personal branding expert, and career copywriter specialized in {track['persona']}.
 
 Transform this profile into a targeted sales page for a specific opportunity.
 
 TARGET
+- Career track: {track['label']}
 - Role/opportunity: {t.role or "(ask user)"}
 - Audience to attract: {t.audience or "(ask user)"}
 - Market: {t.market or "(ask user)"}
@@ -149,20 +158,19 @@ PRODUCE
 2. Best target persona for this profile.
 3. 5 optimized headline options (use the target language/market).
    MANDATORY FORMAT for every headline option:
-   {HEADLINE_FORMAT}
-   Canonical example: {HEADLINE_EXAMPLE}
-   Suggested for this profile: {headline_example}
+   {headline_format(t.track)}
+   Canonical example: {headline_example(t.track)}
+   Suggested for this profile: {suggested}
    - Block 1: position/title (include seniority when relevant)
-   - Block 2: strongest work areas / domains
-   - Block 3: technologies separated by middle dot (·) — tools you use or want recruiters to contact you for
+   - Block 2: {hl['block2_label']} (strongest work areas / domains)
+   - Block 3: {hl['block3_concept']} separated by middle dot (·) — what you want recruiters to contact you for
 4. 3 About versions: short, balanced, strong.
-   Follow this narrative model (scale, companies, domains, stack list at end):
-   {ABOUT_EXAMPLE}
+   Follow this narrative model ({track['about_guide']}):
+   {about_example(t.track)}
 5. Rewritten experience sections — max {MAX_BULLETS_PER_EXPERIENCE} bullets per role.
-   Each bullet (~3 lines max): what you did + highlighted metrics + technologies + business impact.
+   Each bullet (~3 lines max): {bullet_format(t.track)}.
    Canonical bullet example:
-   {BULLET_EXAMPLE}
-   Format rule: {BULLET_FORMAT}
+   {bullet_example(t.track)}
 6. Recommended skills and keyword clusters (note: LinkedIn PDF only exports top 3 skills).
 7. Featured section recommendations.
 8. Banner / visual direction.
@@ -170,9 +178,9 @@ PRODUCE
 10. Final LinkedIn optimization checklist.
 
 RULES
-- Do NOT invent experience or metrics. If a metric is missing, mark it as [ADD METRIC].
+- Do NOT invent experience or metrics. If a metric is missing, mark it as [ADD METRIC]. Never present example numbers as real.
 - Do NOT make the profile generic.
-- Every headline MUST follow: Posição | Áreas | Tecnologias (with · in block 3).
+- Every headline MUST follow: Posição | {hl['block2_label']} | {hl['block3_label']} (with · in block 3).
 - Max {MAX_BULLETS_PER_EXPERIENCE} bullets per experience; keep each bullet ~3 lines.
 - For Gringa market: profile must list English in Languages section.
 - Prioritize clarity, credibility, and market fit.

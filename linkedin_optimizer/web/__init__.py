@@ -1,1 +1,1 @@
-"""Web UI for DevProfile audit."""
+"""Web UI for the LinkedIn Profile Optimizer audit."""

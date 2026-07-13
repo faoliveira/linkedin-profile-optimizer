@@ -59,7 +59,7 @@ def build_parser() -> argparse.ArgumentParser:
                          help="Arquivo de prompt LLM (default: llm_prompt.md). Use '' para pular.")
     p_audit.set_defaults(func=_cmd_audit)
 
-    p_serve = sub.add_parser("serve", help="Sobe a interface web DevProfile (upload PDF + SSI).")
+    p_serve = sub.add_parser("serve", help="Sobe a interface web (upload PDF + SSI).")
     p_serve.add_argument("--host", default="127.0.0.1")
     p_serve.add_argument("--port", type=int, default=8000)
     p_serve.set_defaults(func=_cmd_serve)
@@ -70,7 +70,7 @@ def build_parser() -> argparse.ArgumentParser:
 def _cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
 
-    print(f"DevProfile: http://{args.host}:{args.port}")
+    print(f"LinkedIn Profile Optimizer: http://{args.host}:{args.port}")
     uvicorn.run(
         "linkedin_optimizer.web.app:app",
         host=args.host,

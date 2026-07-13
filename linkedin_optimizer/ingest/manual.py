@@ -54,6 +54,7 @@ def profile_to_dict(profile: Profile) -> dict:
             "seniority": profile.target.seniority,
             "language": profile.target.language,
             "tone": profile.target.tone,
+            "track": profile.target.track,
             "keywords": list(profile.target.keywords),
             "job_descriptions": list(profile.target.job_descriptions),
         },
@@ -99,6 +100,7 @@ def _dict_to_profile(data: dict) -> Profile:
         seniority=target_data.get("seniority", ""),
         language=target_data.get("language", ""),
         tone=target_data.get("tone", ""),
+        track=target_data.get("track", ""),
         keywords=list(target_data.get("keywords", []) or []),
         job_descriptions=list(target_data.get("job_descriptions", []) or []),
     )

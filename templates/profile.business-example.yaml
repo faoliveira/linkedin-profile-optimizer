@@ -1,0 +1,78 @@
+name: Rafael Nogueira
+headline: >-
+  Business Manager Sênior | Crescimento de Receita, GTM & Gestão de P&L | Negociação · Forecasting · Pricing · Salesforce · OKRs
+about: >-
+  Business Manager e Gerente Comercial com 8 anos liderando crescimento de
+  receita, operações comerciais e gestão de P&L em SaaS B2B e varejo. Respondo
+  por um P&L de R$120M/ano e um time de 24 pessoas, com meta de crescer 35% em
+  ARR ano a ano. Minhas áreas mais fortes são Gestão de P&L, Estratégia de GTM,
+  Vendas B2B/Enterprise, Forecasting, Negociação, Pricing e Expansão de Mercado.
+current_title: Business Manager
+location: São Paulo, Brazil
+
+experiences:
+  - title: Business Manager
+    company: Norvexa
+    start: "2022"
+    end: Present
+    description: ""
+    bullets:
+      - Liderei um P&L de R$120M/ano e time de 24 pessoas entre Vendas, CS e Operações
+      - Estruturei o forecasting mensal e a gestão de pipeline, crescendo ARR em 35%
+    skills:
+      - Gestão de P&L
+      - Forecasting
+      - Negociação
+  - title: Gerente Comercial
+    company: Grupo Maré
+    start: "2018"
+    end: "2022"
+    description: ""
+    bullets:
+      - Estruturei a operação comercial de 3 novas praças e aumentei a margem de 22% para 31%
+      - Reduzi o CAC em 28% ao redesenhar o funil de aquisição e a cadência de vendas
+
+education:
+  - school: Fundação Getulio Vargas
+    degree: Bacharel
+    field_of_study: Administração de Empresas
+    start: "2011"
+    end: "2015"
+
+skills:
+  - Gestão Comercial
+  - Forecasting
+  - Negociação
+  - Business Analytics
+  - OKRs
+
+certifications: []
+languages:
+  - Portuguese (native)
+  - English (professional)
+
+featured: []
+recent_posts: []
+
+ssi:
+  professional_brand: 15
+  find_people: 10
+  engage_insights: 6
+  build_relationships: 14
+
+target:
+  role: Business Manager
+  audience: hiring-managers
+  market: brasil
+  seniority: senior
+  language: pt
+  tone: business
+  track: business  # dev | product | business
+  keywords:
+    - p&l
+    - gestão comercial
+    - gtm
+    - forecasting
+    - negociação
+    - business analytics
+  job_descriptions: []
