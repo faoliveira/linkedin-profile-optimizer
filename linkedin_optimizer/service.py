@@ -5,10 +5,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .audit.rules import Finding, audit_profile
-from .dev_presets import DEFAULT_TARGET, DEV_ROLES
+from .dev_presets import DEFAULT_TARGET
 from .ingest.pdf_parser import parse_pdf
 from .models import Profile, SSI, Target
 from .report.render import render_llm_prompt, render_report
+from .tracks import get_role, get_track
 
 
 @dataclass
@@ -40,8 +41,9 @@ def build_target(
     seniority: str,
     language: str,
     custom_role: str = "",
+    track: str = "dev",
 ) -> Target:
-    preset = DEV_ROLES.get(role_key, {})
+    preset = get_role(track, role_key)
     role = custom_role.strip() or preset.get("role", role_key.replace("-", " ").title())
     keywords = list(preset.get("keywords", []))
     return Target(
@@ -50,7 +52,8 @@ def build_target(
         market=market,
         seniority=seniority,
         language=language,
-        tone=DEFAULT_TARGET["tone"],
+        tone=get_track(track).get("default_tone", DEFAULT_TARGET["tone"]),
+        track=track,
         keywords=keywords,
     )
 

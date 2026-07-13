@@ -62,6 +62,7 @@ target:
   seniority: senior
   language: en
   tone: technical
+  track: dev  # dev | product | business
   keywords:
     - data engineering
     - python

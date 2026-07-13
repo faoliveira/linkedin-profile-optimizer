@@ -1,0 +1,78 @@
+name: Marina Prado
+headline: >-
+  Senior Product Manager | Growth, Ativação & Retenção | Discovery Contínuo · A/B Testing · Analytics · SQL
+about: >-
+  Product Manager com 7 anos liderando produtos data-driven em SaaS B2B e
+  marketplaces, com foco em discovery contínuo, growth e retenção. Elevei a
+  ativação de novos usuários de 38% para 61% e reduzi o churn early-life em 22%,
+  rodando ~15 experimentos por trimestre. Minhas áreas mais fortes são Product
+  Discovery, Growth, Experimentação, Analytics de Produto e Roadmapping.
+current_title: Senior Product Manager
+location: São Paulo, Brazil
+
+experiences:
+  - title: Senior Product Manager
+    company: Nuvora
+    start: "2023"
+    end: Present
+    description: ""
+    bullets:
+      - Liderei o redesign do onboarding com 12 experimentos A/B, subindo ativação de 38% para 61%
+      - Defini a north-star metric com Analytics e reduzi churn early-life em 22%
+    skills:
+      - Product Discovery
+      - Experimentação
+      - SQL
+  - title: Product Manager
+    company: ShopLoop
+    start: "2020"
+    end: "2023"
+    description: ""
+    bullets:
+      - Lancei o programa de recompras que gerou +18% de receita recorrente
+      - Liderei a migração do checkout, subindo conversão de 2,1% para 3,4%
+
+education:
+  - school: Universidade de São Paulo
+    degree: BSc
+    field_of_study: Engenharia de Produção
+    start: "2013"
+    end: "2017"
+
+skills:
+  - Product Management
+  - Product Discovery
+  - A/B Testing
+  - Analytics
+  - SQL
+
+certifications: []
+languages:
+  - Portuguese (native)
+  - English (professional)
+
+featured: []
+recent_posts: []
+
+ssi:
+  professional_brand: 16
+  find_people: 11
+  engage_insights: 7
+  build_relationships: 13
+
+target:
+  role: Senior Product Manager
+  audience: hiring-managers
+  market: gringa
+  seniority: senior
+  language: en
+  tone: product
+  track: product  # dev | product | business
+  keywords:
+    - growth
+    - activation
+    - retention
+    - experimentation
+    - a/b testing
+    - product discovery
+  job_descriptions: []

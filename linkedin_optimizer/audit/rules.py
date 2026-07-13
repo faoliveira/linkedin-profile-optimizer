@@ -5,14 +5,15 @@ from dataclasses import dataclass
 from typing import Literal
 
 from ..models import Profile, Target
+from ..tracks import get_track, headline_example
 from .content import (
-    ABOUT_EXAMPLE,
-    BULLET_EXAMPLE,
-    BULLET_FORMAT,
     MAX_BULLETS_PER_EXPERIENCE,
+    about_metric_hint,
+    bullet_example,
+    bullet_format,
 )
 from .experience_quality import experience_label, is_malformed_experience
-from .headline import HEADLINE_EXAMPLE, suggest_headline, validate_headline_structure
+from .headline import suggest_headline, validate_headline_structure
 
 Severity = Literal["critical", "warning", "ok", "info"]
 
@@ -24,11 +25,22 @@ BUZZWORDS = {
 }
 
 ACTION_VERBS = {
+    # Engineering / generic
     "led", "built", "designed", "shipped", "launched", "scaled", "reduced",
     "increased", "improved", "automated", "migrated", "delivered", "owned",
     "drove", "created", "implemented", "optimized", "architected", "managed",
+    # Product / business
+    "defined", "prioritized", "shipped", "grew", "expanded", "negotiated",
+    "forecasted", "closed", "acquired", "retained", "spearheaded", "orchestrated",
+    "coordinated", "established", "secured", "generated", "streamlined", "directed",
+    "oversaw", "championed", "doubled", "tripled", "boosted", "restructured",
+    # Portuguese
     "liderei", "construí", "criei", "reduzi", "aumentei", "automatizei",
     "entreguei", "implementei", "otimizei", "escalei", "desenvolvi",
+    "defini", "priorizei", "negociei", "prospectei", "expandi", "fidelizei",
+    "coordenei", "estabeleci", "gerei", "dobrei", "tripliquei", "conduzi",
+    "dirigi", "estruturei", "reestruturei", "conquistei", "fechei", "cresci",
+    "geri", "impulsionei", "executei", "lancei", "lancei",
 }
 
 PT_STOPWORDS = {"de", "que", "para", "com", "uma", "não", "você", "como", "dos", "das", "meu", "minha"}
@@ -79,15 +91,17 @@ def _has_action_verb(text: str) -> bool:
 
 def _audit_headline(p: Profile, kws: set[str], findings: list[Finding]) -> None:
     h = p.headline or ""
+    track = get_track(p.target.track)
+    hl = track["headline"]
     example = suggest_headline(p.target)
     if not h.strip():
         findings.append(Finding(
             "headline", "critical", "Headline vazia.",
-            f"Use: Posição | Áreas fortes | Tecnologias (com ·). Ex: {example}",
+            f"Use: Posição | {hl['block2_label']} | {hl['block3_label']} (com ·). Ex: {example}",
         ))
         return
 
-    valid_format, format_msg = validate_headline_structure(h)
+    valid_format, format_msg = validate_headline_structure(h, p.target.track)
     if not valid_format:
         findings.append(Finding("headline", "critical", "Headline fora do padrão.", format_msg))
     else:
@@ -96,8 +110,8 @@ def _audit_headline(p: Profile, kws: set[str], findings: list[Finding]) -> None:
         if "·" not in tech_block and "," in tech_block:
             findings.append(Finding(
                 "headline", "warning",
-                "No 3º bloco, prefira separar tecnologias com · em vez de vírgulas.",
-                f"Ex: {HEADLINE_EXAMPLE.split('|')[2].strip()}",
+                f"No 3º bloco, prefira separar {hl['block3_concept']} com · em vez de vírgulas.",
+                f"Ex: {hl['example'].split('|')[2].strip()}",
             ))
 
     if len(h) < 40:
@@ -112,9 +126,12 @@ def _audit_headline(p: Profile, kws: set[str], findings: list[Finding]) -> None:
     if buzz:
         findings.append(Finding("headline", "warning",
                                  f"Buzzwords vazias na headline: {', '.join(sorted(buzz))}.",
-                                 "Troque por stack, domínio e áreas concretas."))
+                                 track["buzzword_fix"]))
     if valid_format and found_kw and len(h) >= 40 and not buzz:
-        findings.append(Finding("headline", "ok", "Headline no padrão Posição | Áreas | Tecnologias."))
+        findings.append(Finding(
+            "headline", "ok",
+            f"Headline no padrão Posição | {hl['block2_label']} | {hl['block3_label']}.",
+        ))
 
 
 def _has_english_listed(languages: list[str]) -> bool:
@@ -146,14 +163,11 @@ def _audit_language(p: Profile, target: Target, findings: list[Finding]) -> None
 
 def _audit_about(p: Profile, kws: set[str], findings: list[Finding]) -> None:
     a = p.about or ""
-    about_guide = (
-        "Modelo: abertura com anos + foco → empresa atual com escala/métricas → "
-        "áreas de atuação → experiência anterior com provas → lista de domínios/stack."
-    )
+    track = get_track(p.target.track)
     if not a.strip():
         findings.append(Finding(
             "about", "critical", "Seção About vazia.",
-            f"{about_guide} Ex: {ABOUT_EXAMPLE[:200]}…",
+            f"{track['about_guide']} Ex: {track['about_example'][:200]}…",
         ))
         return
     if len(a) < 300:
@@ -170,16 +184,17 @@ def _audit_about(p: Profile, kws: set[str], findings: list[Finding]) -> None:
     if not _has_metric(a):
         findings.append(Finding(
             "about", "warning", "About sem números/provas concretas.",
-            "Inclua pipelines, escala, % de melhoria, anos de experiência, clientes.",
+            f"Inclua {about_metric_hint(p.target.track)}",
         ))
 
 
-BULLET_SUGGESTION = (
-    f"{BULLET_FORMAT}. Ex: {BULLET_EXAMPLE}"
-)
+def _bullet_suggestion(track_key: str | None) -> str:
+    return f"{bullet_format(track_key)}. Ex: {bullet_example(track_key)}"
 
 
 def _audit_experiences(p: Profile, kws: set[str], findings: list[Finding]) -> None:
+    track = get_track(p.target.track)
+    bullet_suggestion = _bullet_suggestion(p.target.track)
     if not p.experiences:
         findings.append(Finding("experience", "critical", "Nenhuma experiência cadastrada.", ""))
         return
@@ -203,7 +218,7 @@ def _audit_experiences(p: Profile, kws: set[str], findings: list[Finding]) -> No
             findings.append(Finding(
                 "experience", "warning",
                 f"[{label}] sem bullet points.",
-                BULLET_SUGGESTION,
+                bullet_suggestion,
             ))
             continue
 
@@ -227,7 +242,7 @@ def _audit_experiences(p: Profile, kws: set[str], findings: list[Finding]) -> No
             findings.append(Finding(
                 "experience", "info",
                 f"[{label}] poucos bullets começam com verbo de ação.",
-                "Inicie com: Led, Built, Productionized, Migrated, Implemented…",
+                f"Inicie com: {track['action_verb_examples']}",
             ))
 
         long_bullets = [b for b in exp.bullets if len(b) > 320]

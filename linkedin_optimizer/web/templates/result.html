@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resultado — DevProfile</title>
+  <title>Resultado — LinkedIn Profile Optimizer</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <div class="container">
     <header class="hero">
-      <div class="badge">Diagnóstico</div>
+      <div class="badge">Diagnóstico · {{ track_label }}</div>
       <h1>{{ result.profile.name or "Seu perfil" }}</h1>
       <p>Alvo: <strong>{{ target.role }}</strong> · {{ market_label }} · {{ target.seniority }} · perfil em {{ target.language }}</p>
     </header>
@@ -109,7 +109,7 @@
     {% if critical %}
     <div class="card">
       <h2>Corrigir agora (crítico)</h2>
-      <p class="help">Abra o prompt de cada item, cole no ChatGPT/Cursor e aplique a correção na seção indicada do LinkedIn.</p>
+      <p class="help">Abra o prompt de cada item, cole no ChatGPT/Claude e aplique a correção na seção indicada do LinkedIn.</p>
       {% for f in critical %}
       {{ finding_card(f, 'crit', loop.index0) }}
       {% endfor %}
@@ -149,7 +149,7 @@
 
     <a href="/" class="btn" style="text-decoration:none;margin-top:1rem">← Analisar outro perfil</a>
 
-    <footer>DevProfile · auditoria heurística — revise o PDF parseado se algo parecer incompleto</footer>
+    <footer>LinkedIn Profile Optimizer · auditoria heurística — revise o PDF parseado se algo parecer incompleto</footer>
   </div>
 
   <script>

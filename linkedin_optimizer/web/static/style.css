@@ -95,6 +95,45 @@ a { color: var(--accent); }
   color: var(--muted);
 }
 
+.track-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .track-tabs { grid-template-columns: 1fr; }
+}
+
+.track-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.85rem 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.track-tab input { position: absolute; opacity: 0; pointer-events: none; }
+
+.track-tab:hover { border-color: var(--accent); }
+
+.track-tab.active {
+  border-color: var(--accent);
+  color: var(--text);
+  background: rgba(59, 130, 246, 0.12);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
