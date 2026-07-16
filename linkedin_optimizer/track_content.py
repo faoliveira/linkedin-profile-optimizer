@@ -504,3 +504,211 @@ BUSINESS_TRACK = {
         }
     }
 }
+
+DATA_TRACK = {
+    "key": "data",
+    "label": "Dados (Data / Analytics)",
+    "badge": "Para profissionais de Dados",
+    "hero_sub": "Posicione seu perfil de dados para atrair recrutadores: headline, Sobre e experiências que provam impacto — modelagem, pipelines e dashboards com métrica, não só lista de ferramentas.",
+    "roles": {
+        "data-analyst": {
+            "label": "Data Analyst",
+            "role": "Data Analyst",
+            "keywords": [
+                "sql",
+                "python",
+                "power bi",
+                "tableau",
+                "excel",
+                "a/b testing",
+                "estatística",
+                "data storytelling",
+                "dashboards",
+                "stakeholder management"
+            ],
+            "headline_areas": "Data Analysis, Dashboards & Business Insights",
+            "headline_tech": "SQL · Python · Power BI · Tableau · A/B Testing · Data Storytelling"
+        },
+        "analytics-engineer": {
+            "label": "Analytics Engineer",
+            "role": "Analytics Engineer",
+            "keywords": [
+                "dbt",
+                "sql",
+                "data modeling",
+                "bigquery",
+                "snowflake",
+                "looker",
+                "git",
+                "data quality",
+                "airflow",
+                "semantic layer"
+            ],
+            "headline_areas": "Data Modeling, Analytics Layer & Data Quality",
+            "headline_tech": "dbt · SQL · BigQuery · Snowflake · Looker · Data Modeling"
+        },
+        "data-engineer": {
+            "label": "Data Engineer",
+            "role": "Data Engineer",
+            "keywords": [
+                "python",
+                "sql",
+                "airflow",
+                "spark",
+                "kafka",
+                "dbt",
+                "lakehouse",
+                "gcp",
+                "aws",
+                "terraform"
+            ],
+            "headline_areas": "Data Pipelines, Platform & Reliability",
+            "headline_tech": "Python · SQL · Spark · Airflow · Kafka · GCP/AWS"
+        },
+        "bi-analyst": {
+            "label": "BI Analyst",
+            "role": "Business Intelligence Analyst",
+            "keywords": [
+                "power bi",
+                "tableau",
+                "looker",
+                "sql",
+                "dax",
+                "data visualization",
+                "kpis",
+                "dashboards",
+                "self-service bi",
+                "data storytelling"
+            ],
+            "headline_areas": "Business Intelligence, Data Viz & KPIs",
+            "headline_tech": "Power BI · Tableau · SQL · DAX · Looker · Data Viz"
+        },
+        "data-scientist": {
+            "label": "Data Scientist",
+            "role": "Data Scientist",
+            "keywords": [
+                "python",
+                "machine learning",
+                "sql",
+                "estatística",
+                "experimentation",
+                "scikit-learn",
+                "forecasting",
+                "a/b testing",
+                "nlp",
+                "mlops"
+            ],
+            "headline_areas": "Machine Learning, Experimentation & Predictive Modeling",
+            "headline_tech": "Python · Machine Learning · SQL · Statistics · scikit-learn · Experimentation"
+        }
+    },
+    "default_role": "data-analyst",
+    "headline": {
+        "block2_label": "Áreas fortes em dados",
+        "block3_label": "Stack & Ferramentas",
+        "block3_concept": "linguagens, stack e ferramentas de dados",
+        "block3_hint": "linguagens, stack e ferramentas de dados pelas quais você quer ser contactado, separadas com · (ex: SQL · Python · dbt · BigQuery · Airflow · Power BI). Coloque o título EXATO do cargo no 1º bloco — recrutador de dados busca por string",
+        "example": "Senior Analytics Engineer | Data Modeling, Analytics Layer & Data Quality | dbt · SQL · BigQuery · Snowflake · Looker · Airflow"
+    },
+    "about_example": "I'm an Analytics Engineer and Data Analyst with 6+ years turning raw data into business decisions across marketplaces and digital products. I currently work inside a Growth squad, where I model the analytics layer that powers the team's dashboards and experiments. I built and maintain around 120 dbt models on BigQuery, covered the critical tables with data-quality tests, and cut dashboard refresh time from 40 to 8 minutes, freeing the analytics team to answer business questions instead of chasing data. Earlier, as a Data Analyst, I designed the A/B tests for a repurchase journey that lifted conversion by 18% and built the segmentation tags that marketing and product still use today. Day to day I work with advanced SQL, Python, dbt, BigQuery, Airflow, and Tableau, always tying data modeling to impact: dashboard adoption, experiment lift, and data reliability. My strongest areas are Data Modeling, Analytics Engineering, Data Quality, A/B Experimentation, SQL, dbt, and data visualization. I'm open to Analytics Engineering and Data Analytics roles, feel free to reach out.",
+    "about_guide": "Modelo: 1ª linha rica em palavra-chave (cargo + stack + domínio, pois só ~300 caracteres aparecem antes do 'ver mais') → foco atual com escala → stack e áreas de atuação → conquista com número → CTA (aberto a conversar).",
+    "about_metric_hint": "volume processado (linhas/TB), nº de pipelines ou modelos dbt, redução de tempo de query/atualização, adoção de dashboard, uplift de teste A/B, SLA/freshness de dados, redução de custo de warehouse, % de automação de ETL.",
+    "bullet_example": "Built ~120 dbt models on BigQuery with data-quality tests and a semantic layer, cutting dashboard refresh time from 40 to 8 minutes and unlocking self-service for 6 squads.",
+    "bullet_format": "verbo de ação + ferramenta/método (SQL, dbt, Airflow, Spark, teste A/B) + escala/escopo + resultado quantificado + impacto no negócio (~3 linhas máx por bullet, máx 5 bullets por experiência).",
+    "action_verb_examples": "Modelei, Construí, Automatizei, Migrei, Otimizei, Reduzi (tempo de query/custo), Escalei…",
+    "buzzword_fix": "Troque por stack, camadas de dados e métricas de impacto concretas.",
+    "persona": "profissionais de Dados",
+    "coach_persona": "coach de LinkedIn para profissionais de Dados (Data Analytics, Analytics Engineering e Data Engineering) que querem mais inbound de recrutadores",
+    "default_tone": "data",
+    "seniority_options": [
+        ("junior", "Junior / Analista Jr"),
+        ("mid", "Pleno"),
+        ("senior", "Senior"),
+        ("lead", "Lead / Staff"),
+        ("executive", "Head / Coordenador de Dados")
+    ],
+    "seniority_prefixes": {
+        "junior": "Junior",
+        "mid": "",
+        "senior": "Senior",
+        "staff": "Staff",
+        "lead": "Lead",
+        "manager": "",
+        "executive": ""
+    },
+    "ssi_tips": {
+        "professional_brand": {
+            "weak": [
+                "Reescreva a headline no padrão de 3 blocos: Cargo | Áreas fortes | Stack — ex: 'Senior Analytics Engineer | Modelagem de Dados, Camada Analítica & Data Quality | dbt · SQL · BigQuery · Looker · Airflow'. Coloque o título EXATO do cargo no 1º bloco: recrutador de dados busca por string.",
+                "No 3º bloco liste a stack pela qual quer ser contactado: Data Analyst → SQL · Python · Power BI/Tableau; Analytics Engineer → dbt · SQL · BigQuery/Snowflake; Data Engineer → Python · Spark · Airflow · GCP/AWS.",
+                "Reescreva o About com a 1ª linha rica em palavra-chave (cargo + stack + domínio) — só os ~300 primeiros caracteres aparecem antes do 'ver mais'. Nada de 'profissional apaixonado por tecnologia'.",
+                "Estruture o About: 1ª linha keyword → foco atual com escala → stack e áreas → conquista com número → CTA (aberto a conversar).",
+                "Coloque foto profissional e um banner que comunique sua área (ex: 'Analytics Engineering · dbt · BigQuery').",
+                "Preencha a Featured: um dashboard público, um repositório no GitHub (dbt/SQL), um artigo técnico ou um certificado.",
+                "Fixe as 3 skills mais buscadas para o cargo-alvo (ex: SQL, dbt, Data Modeling) no topo do perfil.",
+                "Troque TODOS os números dos exemplos pelos seus resultados reais antes de publicar — nunca cole métrica de exemplo no perfil."
+            ],
+            "ok": [
+                "Adicione 1-2 provas concretas no About: um modelo de dados que você desenhou, um dashboard que virou fonte de verdade, um teste A/B que mudou uma decisão.",
+                "Peça 2-3 recomendações de gestor/PM/eng citando um número que você moveu (adoção de dashboard, redução de tempo de query, uplift de experimento)."
+            ],
+            "strong": [
+                "Transforme o perfil em portfólio: linke um projeto dbt no GitHub, um dashboard público ou um post técnico, provando senso de dados além do título do cargo."
+            ]
+        },
+        "find_people": {
+            "weak": [
+                "Rede fraca trava seu inbound: recrutador de dados só te acha se o perfil tiver título + ferramentas escritos e conexões na área — comece adicionando 10-20 pessoas de dados por semana.",
+                "Busque recrutadores com Boolean: '\"Recruiter\" OR \"Talent Acquisition\" AND (\"Data\" OR \"Analytics Engineering\" OR \"Data Engineering\")' e conecte com nota personalizada.",
+                "Busque o cargo-alvo exato ('Analytics Engineer', 'Data Engineer', 'Data Analyst') nas empresas onde você quer entrar e conecte com os pares.",
+                "Entre na comunidade Data Hackers (maior comunidade de dados do Brasil, Slack com ~37k profissionais) e conecte com quem publica vaga.",
+                "Entre no dbt Community Slack (~66k) e no DataTalks.Club — hubs globais de Analytics/Data Engineering com canais de vaga.",
+                "Ative o #OpenToWork (visível só para recrutadores) marcando os cargos de dados que você quer.",
+                "Siga páginas das empresas-alvo e criadores de dados (Téo Calvo, EstaTiDados, Jornada de Dados) e comente nos posts — o algoritmo passa a te sugerir para a rede certa."
+            ],
+            "ok": [
+                "Conecte com quem interage nos posts de referências de dados — audiência já qualificada na sua área.",
+                "Revise convites pendentes e contatos de meetups/eventos de dados (ex: encontros do Data Hackers) para não deixar rede quente esfriar."
+            ],
+            "strong": [
+                "Crie buscas salvas dos cargos de recrutador e de decisor de dados das empresas-alvo e revise semanalmente para conectar antes de as vagas abrirem."
+            ]
+        },
+        "engage_insights": {
+            "weak": [
+                "Você quase não posta — o algoritmo não mostra seu perfil para recrutador de dados. Publique no mínimo 1x por semana sobre dados.",
+                "Carrossel/PDF é o formato que mais engaja no LinkedIn: monte 'um insight por slide' (uma dica de SQL, um passo de modelagem) — cada slide vira print compartilhável.",
+                "Ideias que funcionam em dados: um truque de SQL (window function, CTE), um walkthrough de modelo dbt (staging → marts), um teardown de dashboard (antes/depois).",
+                "Conte uma war-story de pipeline: 'a pipeline quebrou às 3h e o que eu mudei' — contexto → o que fiz → resultado. Específico e humano gera confiança.",
+                "Compare ferramentas com a sua opinião: Snowflake vs Databricks, Airflow vs Dagster, Power BI vs Tableau, DuckDB para dev local.",
+                "Comente com profundidade em 3-5 posts de líderes de dados por dia (análise ou contraponto, nunca 'ótimo post').",
+                "Use 1-3 hashtags de nicho (#DataEngineering #AnalyticsEngineering #dbt #SQL #Analytics) — desde 2024 hashtag não serve mais para 'seguir tópico', é só sinal de categorização; não exagere."
+            ],
+            "ok": [
+                "Suba para 2-3 posts por semana no MESMO tema (ex: Analytics Engineering) — consistência num nicho cria vantagem de distribuição ao longo do tempo.",
+                "Evite isca de engajamento ('comente SIM se…') — hoje é detectada e penalizada; foque em conteúdo que gera comentário e tempo de leitura reais."
+            ],
+            "strong": [
+                "Crie uma série recorrente (ex: 'Dica de SQL da semana' ou 'Modelo dbt que salvou meu time') para virar referência num tema específico de dados."
+            ]
+        },
+        "build_relationships": {
+            "weak": [
+                "Você adiciona pessoas mas não conversa — conexão parada não vira contato. Mande mensagem depois de conectar.",
+                "Template de convite: 'Oi [nome], também atuo com dados (Analytics Engineering / Data Analytics). Curti seu conteúdo sobre [dbt/modelagem]. Bora trocar?'",
+                "Template para recrutador: 'Oi [nome], sou Analytics Engineer com stack em SQL, dbt e BigQuery. Estou aberto a oportunidades — posso te mandar meu perfil?'",
+                "Responda DM de recrutador em menos de 24h, sempre com 1 métrica de impacto e seu formato (remoto/híbrido, PJ/CLT, pretensão).",
+                "Depois de conectar com um líder de dados (Head/Coordenador/Staff), mande follow-up sem pedir vaga: comente algo específico do time ou do stack deles.",
+                "Reative ex-colegas de dados e gente de bootcamp/MBA: 'Oi, faz tempo! Estou aberto a oportunidades em Analytics Engineering.'",
+                "Participe de grupos e eventos de dados (Data Hackers, meetups locais, comunidade do dbt) e interaja nos posts — relacionamento aquece antes da vaga."
+            ],
+            "ok": [
+                "Foque no follow-up com recrutadores de dados que já te adicionaram — reserve 30 min/semana para responder pendências.",
+                "Parabenize conexões por promoção ou mudança de empresa — porta de entrada natural para retomar a conversa."
+            ],
+            "strong": [
+                "Vire ponte: apresente profissionais de dados e recrutadores da sua rede entre si — quem conecta pessoas é o primeiro lembrado quando abre uma vaga."
+            ]
+        }
+    }
+}

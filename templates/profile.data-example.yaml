@@ -1,0 +1,79 @@
+name: Marina Prado
+headline: >-
+  Senior Analytics Engineer | Data Modeling, Analytics Layer & Data Quality | dbt · SQL · BigQuery · Looker · Airflow
+about: >-
+  Analytics Engineer and Data Analyst with 6 years turning raw data into
+  business decisions across marketplaces and digital products. I model the
+  analytics layer that powers the Growth team's dashboards and experiments:
+  I maintain ~120 dbt models on BigQuery with data-quality tests on the critical
+  tables. My strongest areas are Data Modeling, Analytics Engineering, Data
+  Quality, A/B Experimentation, SQL, dbt, and data visualization.
+current_title: Analytics Engineer
+location: São Paulo, Brazil
+
+experiences:
+  - title: Analytics Engineer
+    company: Mercora
+    start: "2022"
+    end: Present
+    description: ""
+    bullets:
+      - Built ~120 dbt models on BigQuery with data-quality tests and a semantic layer, cutting dashboard refresh time from 40 to 8 minutes
+      - Unlocked self-service for 6 squads by standardizing metrics in the analytics layer
+    skills:
+      - dbt
+      - SQL
+      - Data Modeling
+  - title: Data Analyst
+    company: Lojas Aurora
+    start: "2019"
+    end: "2022"
+    description: ""
+    bullets:
+      - Designed the A/B tests for a repurchase journey that lifted conversion by 18%
+      - Built the user segmentation tags used by marketing and product
+
+education:
+  - school: Universidade de São Paulo
+    degree: Bacharel
+    field_of_study: Estatística
+    start: "2013"
+    end: "2018"
+
+skills:
+  - SQL
+  - dbt
+  - BigQuery
+  - Data Modeling
+  - Tableau
+
+certifications: []
+languages:
+  - Portuguese (native)
+  - English (professional)
+
+featured: []
+recent_posts: []
+
+ssi:
+  professional_brand: 16
+  find_people: 9
+  engage_insights: 7
+  build_relationships: 13
+
+target:
+  role: Analytics Engineer
+  audience: recruiters
+  market: gringa
+  seniority: senior
+  language: en
+  tone: data
+  track: data  # dev | product | business | data
+  keywords:
+    - dbt
+    - sql
+    - data modeling
+    - bigquery
+    - snowflake
+    - looker
+  job_descriptions: []

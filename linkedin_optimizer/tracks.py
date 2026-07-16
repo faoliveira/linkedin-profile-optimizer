@@ -193,16 +193,17 @@ DEV_TRACK = {
 # PRODUCT and BUSINESS are populated from vetted content in track_content.py.
 # --------------------------------------------------------------------------- #
 
-from .track_content import BUSINESS_TRACK, PRODUCT_TRACK  # noqa: E402
+from .track_content import BUSINESS_TRACK, DATA_TRACK, PRODUCT_TRACK  # noqa: E402
 
 TRACKS: dict[str, dict] = {
     "dev": DEV_TRACK,
     "product": PRODUCT_TRACK,
     "business": BUSINESS_TRACK,
+    "data": DATA_TRACK,
 }
 
 # Display order for the UI (dev kept first for backward compatibility).
-TRACK_ORDER = ["dev", "product", "business"]
+TRACK_ORDER = ["dev", "product", "business", "data"]
 
 
 def get_track(track_key: str | None) -> dict:

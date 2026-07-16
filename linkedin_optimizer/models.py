@@ -11,11 +11,11 @@ MARKET_LABELS = {
     "gringa": "Gringa",
 }
 # Career tracks the audit can be tuned for. See linkedin_optimizer/tracks.py.
-TRACKS = {"dev", "product", "business"}
+TRACKS = {"dev", "product", "business", "data"}
 DEFAULT_TRACK = "dev"
 SENIORITIES = {"junior", "mid", "senior", "staff", "lead", "manager", "executive"}
 AUDIENCES = {"recruiters", "hiring-managers", "founders", "clients", "investors", "partners"}
-TONES = {"technical", "executive", "sales", "founder", "recruiter-friendly", "product", "business"}
+TONES = {"technical", "executive", "sales", "founder", "recruiter-friendly", "product", "business", "data"}
 LANGUAGES = {"pt", "en", "bilingual"}
 
 
@@ -29,7 +29,7 @@ class Target:
     seniority: str = ""
     language: str = ""
     tone: str = ""
-    track: str = ""  # career track: dev | product | business
+    track: str = ""  # career track: dev | product | business | data
     keywords: list[str] = field(default_factory=list)
     job_descriptions: list[str] = field(default_factory=list)
 

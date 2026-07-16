@@ -1,4 +1,4 @@
-"""Tests for the multi-career-track audit (dev / product / business)."""
+"""Tests for the multi-career-track audit (dev / product / business / data)."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from linkedin_optimizer.report.render import render_llm_prompt, render_report
 from linkedin_optimizer.service import build_target
 from linkedin_optimizer.tracks import TRACK_ORDER, TRACKS, get_track
 
-ALL_TRACKS = ["dev", "product", "business"]
+ALL_TRACKS = ["dev", "product", "business", "data"]
 
 REQUIRED_KEYS = {
     "key", "label", "badge", "hero_sub", "roles", "default_role", "headline",
@@ -84,6 +84,17 @@ def test_no_dev_stack_leakage(track_key):
         assert token not in blob, f"dev token {token!r} leaked into {track_key} headlines"
 
 
+def test_data_track_uses_data_stack():
+    # The data track legitimately owns tooling that is "leakage" for product/business
+    # (dbt, Airflow, BigQuery, …) — so it is intentionally excluded from
+    # test_no_dev_stack_leakage. Assert those tokens actually show up here.
+    assert "data" in TRACK_ORDER
+    cfg = get_track("data")
+    blob = " ".join(rv["headline_tech"] for rv in cfg["roles"].values())
+    assert any(tok in blob for tok in ("dbt", "Airflow", "BigQuery", "Spark"))
+    assert cfg["default_role"] in cfg["roles"]
+
+
 def test_dev_backward_compat_unchanged():
     # Dev canonical example and top SSI tip must stay byte-identical to the original.
     assert headline_example("dev") == (
@@ -136,7 +147,7 @@ def test_ssi_interpret_has_tips(track_key):
 
 def test_ssi_tips_differ_across_tracks():
     first = {tk: get_track(tk)["ssi_tips"]["find_people"]["weak"][0] for tk in ALL_TRACKS}
-    assert len(set(first.values())) == 3, "each track must have distinct SSI guidance"
+    assert len(set(first.values())) == len(ALL_TRACKS), "each track must have distinct SSI guidance"
 
 
 def test_llm_prompt_block3_label_per_track():

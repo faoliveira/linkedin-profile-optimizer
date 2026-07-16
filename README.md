@@ -1,6 +1,6 @@
 # LinkedIn Profile Optimizer
 
-**LinkedIn audit para desenvolvedores, product managers e business managers** — receba mais contatos de recrutadores.
+**LinkedIn audit para desenvolvedores, product managers, business managers e profissionais de dados** — receba mais contatos de recrutadores.
 
 Envie o PDF do seu perfil + scores do [SSI](https://www.linkedin.com/sales/ssi) e receba um diagnóstico de posicionamento com plano de ação e prompt pronto para reescrever headline, About e experiências — **com cargos, exemplos e dicas de SSI sob medida para a sua carreira**.
 
@@ -15,6 +15,7 @@ Escolha a trilha e todo o diagnóstico se adapta a ela — cargos, palavras-chav
 | **Dev / Engenharia** | Tecnologias (`GCP · Airflow · BigQuery`) | Backend, Frontend, Data, DevOps, Mobile, Staff |
 | **Product Manager** | Competências & Ferramentas (`Discovery · A/B Testing · SQL`) | PM, Growth PM, B2B/SaaS PM, Data PM, AI/ML PM, Group PM, APM |
 | **Business Manager** | Alavancas & Ferramentas (`Forecasting · Negociação · Salesforce`) | Business Manager, Comercial, Operações, BizDev, Estratégia/BizOps, Growth, General Manager |
+| **Dados (Data / Analytics)** | Stack & Ferramentas (`dbt · SQL · BigQuery · Airflow`) | Data Analyst, Analytics Engineer, Data Engineer, BI Analyst, Data Scientist |
 
 A headline segue sempre o mesmo padrão de 3 blocos — `Posição | Áreas fortes | 3º bloco (com ·)` — só o conteúdo do 3º bloco muda por carreira.
 
@@ -44,8 +45,8 @@ Abra **http://127.0.0.1:8000**
 
 ### Fluxo na página
 
-1. **Escolha a trilha** — Dev, Product Manager ou Business Manager
-2. **Escolha o cargo-alvo** — a lista se adapta à trilha (Data Engineer, Growth PM, Gerente Comercial, etc.)
+1. **Escolha a trilha** — Dev, Product Manager, Business Manager ou Dados (Data / Analytics)
+2. **Escolha o cargo-alvo** — a lista se adapta à trilha (Analytics Engineer, Growth PM, Gerente Comercial, etc.)
 3. **Mercado** — Brasil ou Gringa
 4. **Upload do PDF** — LinkedIn → Perfil → Mais → *Salvar em PDF*
 5. **SSI** — abra [linkedin.com/sales/ssi](https://www.linkedin.com/sales/ssi) e digite os 4 scores com decimais (ex: 17.42, 10.01, 11, 15.6)
@@ -94,7 +95,7 @@ linkedin-profile-optimizer/
 │   │   ├── templates/
 │   │   └── static/
 │   ├── tracks.py        # registry das trilhas + trilha dev
-│   ├── track_content.py # conteúdo vetado de product & business
+│   ├── track_content.py # conteúdo vetado de product, business & data
 │   ├── dev_presets.py   # cargos de dev + keywords
 │   ├── service.py
 │   ├── ingest/
@@ -103,7 +104,8 @@ linkedin-profile-optimizer/
 ├── templates/
 │   ├── profile.example.yaml
 │   ├── profile.product-example.yaml
-│   └── profile.business-example.yaml
+│   ├── profile.business-example.yaml
+│   └── profile.data-example.yaml
 └── tests/               # pytest (python -m pytest)
 ```
 
